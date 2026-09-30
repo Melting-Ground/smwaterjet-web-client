@@ -179,10 +179,10 @@ export default function Home() {
             </p>
           </div>
 
-          <Link href="/support/inquiry/edit" className={styles["contact-cta"]}>
-            문의글 작성하기
+          <a href="tel:033-261-4175" className={styles["contact-cta"]}>
+            전화 문의하기
             <ArrowUpRight size={18} />
-          </Link>
+          </a>
         </article>
       </div>
     </div>

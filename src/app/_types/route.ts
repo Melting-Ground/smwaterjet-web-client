@@ -4,5 +4,6 @@ export interface RouteType {
 }
 export type RouteCategoryType = {
   title: string;
+  directLink?: boolean;
   routes: RouteType[];
 };

@@ -35,8 +35,9 @@ export default function NavList({
                 onOpen(true);
                 onNavItemHover(category.title);
               }}
-              aria-haspopup="true"
-              aria-expanded={currentItem === category.title}
+              aria-haspopup={category.directLink ? undefined : true}
+              aria-expanded={category.directLink ? undefined : currentItem === category.title}
+              onClick={() => onOpen(false)}
             >
               {category.title}
             </Link>

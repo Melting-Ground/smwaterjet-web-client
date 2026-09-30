@@ -34,7 +34,7 @@ export default function NavSubList({
           {routeCategories.map((category: RouteCategoryType) => (
             <li key={category.title} className={styles["category-container"]}>
               <h4 className={styles.title}>{category.title}</h4>
-              <ul className={styles["category-list"]}>
+              {!category.directLink && <ul className={styles["category-list"]}>
                 {category.routes.map((route: RouteType) => (
                   <li key={route.path} className={styles["category-item"]}>
                     <Link
@@ -48,7 +48,7 @@ export default function NavSubList({
                     </Link>
                   </li>
                 ))}
-              </ul>
+              </ul>}
             </li>
           ))}
         </ul>
@@ -56,7 +56,15 @@ export default function NavSubList({
           <ul className={styles["mobile-nav-list"]}>
             {routeCategories.map((category: RouteCategoryType) => (
               <li key={category.title} className={styles["mobile-category"]}>
-                <details className={styles["mobile-details"]}>
+                {category.directLink ? (
+                  <Link
+                    href={category.routes[0].path}
+                    className={styles["mobile-summary"]}
+                    onClick={() => onOpen(false)}
+                  >
+                    {category.title}
+                  </Link>
+                ) : <details className={styles["mobile-details"]}>
                   <summary className={styles["mobile-summary"]}>
                     <span>{category.title}</span>
                     <span className={styles["mobile-chevron"]} />
@@ -74,7 +82,7 @@ export default function NavSubList({
                       </li>
                     ))}
                   </ul>
-                </details>
+                </details>}
               </li>
             ))}
           </ul>

@@ -13,11 +13,9 @@ import Eco from "@/_icons/Eco";
 import Energy from "@/_icons/Energy";
 import AcidRain from "@/_icons/AcidRain";
 import Button from "@/_components/Button/Button";
-import { useRouter } from "next/navigation";
 import { RiArrowRightUpLine } from "@remixicon/react";
 
 export default function Fields() {
-  const router = useRouter();
   return (
     <div className={styles.container}>
       <section id="waterjet-method" className={styles["waterjet-method"]}>
@@ -279,19 +277,15 @@ export default function Fields() {
               지금 문의하셔서 맞춤형 솔루션을 경험해 보세요.
             </p>
             <Button
-              ariaLabel="문의하기"
+              ariaLabel="대표전화 033-261-4175로 전화 문의하기"
               color="blue"
               className={styles["inquiry-button"]}
               onClick={() => {
-                if (typeof window !== "undefined" && window.innerWidth <= 640) {
-                  window.location.href = "sms:01042776693";
-                  return;
-                }
-                router.push("/support/inquiry");
+                window.location.href = "tel:033-261-4175";
               }}
               icon={<RiArrowRightUpLine color="#ffffff" size={20} />}
             >
-              문의하기
+              전화 문의하기
             </Button>
           </article>
           {/* <a href="/projects" className="btn btn-secondary">

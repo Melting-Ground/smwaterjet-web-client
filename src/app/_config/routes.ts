@@ -15,21 +15,20 @@ export const businessRoutes: RouteCategoryType = {
   routes: [
     { path: "/business/waterjet", label: "워터젯이란?" },
     { path: "/business/fields", label: "시공분야" },
-    { path: "/business/photos", label: "현장사진" },
+    { path: "/equipment", label: "주요장비" },
   ],
 };
 
-export const equipmentRoutes: RouteCategoryType = {
-  title: "주요장비",
-  routes: [{ path: "/equipment", label: "주요장비" }],
-  
+export const photoRoutes: RouteCategoryType = {
+  title: "현장사진",
+  directLink: true,
+  routes: [{ path: "/business/photos", label: "현장사진" }],
 };
 
 export const supportRoutes: RouteCategoryType = {
   title: "고객지원",
   routes: [
     { path: "/support/notice", label: "공지사항" },
-    { path: "/support/inquiry", label: "문의사항" },
     { path: "/support/news", label: "관련뉴스" },
   ],
 };
@@ -37,6 +36,6 @@ export const supportRoutes: RouteCategoryType = {
 export const routeCategories: RouteCategoryType[] = [
   companyRoutes,
   businessRoutes,
-  equipmentRoutes,
+  photoRoutes,
   supportRoutes,
 ];

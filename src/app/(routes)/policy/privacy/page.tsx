@@ -103,7 +103,7 @@ export default function Privacy() {
         <ul className={styles["quick-list"]}>
           <li>시행일: 2026년 2월 21일</li>
           <li>적용범위: 홈페이지 및 관련 온라인 서비스</li>
-          <li>문의: 고객센터 또는 문의사항 게시판</li>
+          <li>문의: 대표전화 033-261-4175</li>
         </ul>
         <div className={styles["terms-grid"]}>
           {privacySections.map((section) => (

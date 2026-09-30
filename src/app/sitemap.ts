@@ -14,7 +14,6 @@ const PUBLIC_ROUTES = [
   "/equipment",
   "/support/notice",
   "/support/news",
-  "/support/inquiry",
   "/policy/privacy",
   "/policy/tos",
   "/policy/email",
