@@ -1,7 +1,6 @@
 import { CertificatePostType, CertificateType } from "@/_types/certificate";
 import { InquiryPostType, InquiryType } from "@/_types/inquiry";
 // import { NewsPostType, NewsType } from "../_types/news";
-import { NoticePostType, NoticeType } from "@/_types/notice";
 import { PhotoPostType, PhotoType } from "@/_types/photo";
 import { ReportPostType, ReportType } from "@/_types/report";
 
@@ -13,14 +12,6 @@ export interface APIConfig<T = unknown, P = unknown> {
 }
 
 const API_URLS = {
-  notices: {
-    url: "/notices",
-    method: {
-      get: {} as NoticeType,
-      post: {} as NoticePostType,
-      put: {} as NoticePostType,
-    },
-  },
   inquiries: {
     url: "/inquiries",
     method: {

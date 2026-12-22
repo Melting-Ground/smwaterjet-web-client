@@ -52,13 +52,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const pathname = headers().get("x-pathname") ?? "/";
-  const canonicalHref = new URL(pathname, "https://www.smwaterjet.com").toString();
+  const pathname = headers().get("x-pathname");
 
   return (
     <html lang="ko">
       <head>
-        <link rel="canonical" href={canonicalHref} />
+        {pathname && (
+          <link rel="canonical" href={new URL(pathname, "https://www.smwaterjet.com").toString()} />
+        )}
         <script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js"
           async
