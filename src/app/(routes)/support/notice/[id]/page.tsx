@@ -28,7 +28,7 @@ export default function NoticeDetail({ params }: Props) {
     <div className={styles.container}>
       <article className={styles.article}>
         <header className={styles["head-title-block"]}>
-          <h1 className={styles["head-title"]}>{notice.title}</h1>
+          <h1 className={styles["notice-title"]}>{notice.title}</h1>
           <p className={styles["head-meta-item"]}>성문워터젯</p>
         </header>
         <div className={styles["head-divider"]} />

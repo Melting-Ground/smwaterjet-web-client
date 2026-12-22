@@ -24,6 +24,13 @@
       color: $black;
     }
 
+    .notice-title {
+      font-size: clamp(26px, 2.5vw, 34px);
+      font-weight: 750;
+      color: $primary;
+      letter-spacing: -0.04em;
+    }
+
     .head-date {
       font-size: 13px;
       color: $gray-02;

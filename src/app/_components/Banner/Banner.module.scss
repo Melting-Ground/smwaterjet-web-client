@@ -46,6 +46,23 @@
       padding: 10px;
     }
 
+    h2.notice {
+      font-size: clamp(30px, 3vw, 42px);
+      letter-spacing: -0.02em;
+      border: none;
+      padding-bottom: 18px;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: calc(50% - 22px);
+        width: 44px;
+        height: 3px;
+        background: $secondary;
+      }
+    }
+
     &::before {
       position: absolute;
       content: "";

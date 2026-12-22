@@ -15,7 +15,9 @@ export default function Banner() {
   return (
     <div key={pathname} className={styles.banner} id="banner">
       <div className={`${styles.background} ${styles[segment]}`}>
-        <h2>{label}</h2>
+        <h2 className={pathname.startsWith("/support/notice") ? styles.notice : undefined}>
+          {label}
+        </h2>
       </div>
     </div>
   );

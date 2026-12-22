@@ -1,0 +1,119 @@
+@import "@/_styles/variables";
+
+.container {
+  max-width: 1210px;
+  padding: 0 24px;
+  margin: clamp(40px, 5vw, 76px) auto 96px;
+  color: $primary;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 22px;
+
+  h1 {
+    color: $primary;
+    font-size: clamp(25px, 2.5vw, 34px);
+    font-weight: 750;
+    letter-spacing: -0.04em;
+  }
+
+  span {
+    color: #59697f;
+    font-size: 15px;
+  }
+
+  strong {
+    color: $blue-darker;
+    font-weight: 700;
+  }
+}
+
+.list {
+  border-top: 3px solid $primary;
+
+  li {
+    border-bottom: 1px solid #dee6ef;
+  }
+
+  li:first-child {
+    background: linear-gradient(100deg, #eef6ff, #fafcff);
+  }
+
+  li:first-child .icon {
+    background: $blue-darker;
+    color: white;
+  }
+}
+
+.row {
+  svg, svg * { color: inherit; }
+  display: flex;
+  align-items: center;
+  padding: 20px 28px;
+  gap: 22px;
+  color: $primary;
+  transition: background 180ms, color 180ms;
+
+  &:hover, &:focus-visible {
+    background: #edf5ff;
+    color: $blue-darker;
+
+    .arrow {
+      color: $blue-darker;
+      transform: translateX(4px);
+    }
+  }
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: $blue-darker;
+  background: #eff4fb;
+}
+
+.title {
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.latest {
+  border-radius: 20px;
+  background: #ffebd9;
+  color: #a34200;
+  font-size: 13px;
+  padding: 5px 10px;
+}
+
+.author {
+  margin-left: auto;
+  color: #59697f;
+  font-size: 15px;
+}
+
+.arrow {
+  margin-left: 20px;
+  color: #7487a2;
+  transition: transform 180ms;
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 16px; }
+  .row { gap: 10px; padding: 18px 6px; }
+  .icon { width: 34px; height: 34px; border-radius: 9px; }
+  .title { gap: 6px; }
+  .latest { font-size: 12px; padding: 4px 7px; }
+  .author { display: none; }
+  .arrow { margin-left: auto; }
+}
