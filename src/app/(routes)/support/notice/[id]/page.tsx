@@ -25,14 +25,14 @@ export default function NoticeDetail({ params }: Props) {
   const older = notices[index + 1];
 
   return (
-    <div className={styles.container}>
+    <div className={`${styles.container} ${styles["notice-detail"]}`}>
       <article className={styles.article}>
         <header className={styles["head-title-block"]}>
           <h1 className={styles["notice-title"]}>{notice.title}</h1>
           <p className={styles["head-meta-item"]}>성문워터젯</p>
         </header>
         <div className={styles["head-divider"]} />
-        <div className={styles.content}>
+        <div className={styles["notice-content"]}>
           <a href={notice.image} target="_blank" rel="noopener noreferrer" title="원본 보기 (새 창)">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className={styles["notice-image"]} src={notice.image} alt={notice.title} />
