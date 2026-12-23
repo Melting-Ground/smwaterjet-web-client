@@ -1,5 +1,5 @@
 ﻿"use client";
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import NavSubList from "./NavSubList";
 import NavList from "./NavList";
 import styles from "./Header.module.scss";
@@ -11,12 +11,28 @@ import { Menu, Phone } from "lucide-react";
 
 export default function Header() {
   const { isOpen, onOpen, currentItem, onNavItemHover } = useNav();
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const closeOutside = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) {
+        onOpen(false);
+        onNavItemHover("");
+      }
+    };
+    document.addEventListener("pointerdown", closeOutside, true);
+    return () => document.removeEventListener("pointerdown", closeOutside, true);
+  }, [isOpen, onOpen, onNavItemHover]);
 
   return (
     <article
+      ref={headerRef}
       className={styles["header-container"]}
       onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+        // 터치 중에는 다음 포커스 대상이 없어도 링크 클릭이 이어질 수 있다.
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
           onOpen(false);
           onNavItemHover("");
         }
